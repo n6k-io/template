@@ -2,11 +2,13 @@
   "srcDir": "src",
   "appDir": "src/app",
   "port": 7823,
-  "dedup": [
-    "react",
-    "react-dom",
-    "@n6k.io/db",
-    "@n6k.io/ui",
-    "@tanstack/react-query"
-  ]
+  "build": {
+    "dedup": [
+      "react",
+      "react-dom",
+      "@n6k.io/db",
+      "@n6k.io/ui",
+      "@tanstack/react-query"
+    ]
+  }
 }
