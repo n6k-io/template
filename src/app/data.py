@@ -1,14 +1,13 @@
-import pandas as pd
-from n6k_app import Database
+from n6k_fusion import PythonDatabase
 
-db = Database()
-
-
-@db.data()
-def alpha() -> pd.DataFrame:
-    return pd.DataFrame({"a": [1, 2, 3], "b": [4, 5, 6]})
+db = PythonDatabase()
 
 
-@db.data()
-def beta() -> pd.DataFrame:
-    return pd.DataFrame({"a": [1.1, 2.2, 3.3], "b": [4.4, 5.5, 6.6]})
+@db.table("alpha")
+def alpha() -> dict[str, list[int]]:
+    return {"a": [1, 2, 3], "b": [4, 5, 6]}
+
+
+@db.table("beta")
+def beta() -> dict[str, list[float]]:
+    return {"a": [1.1, 2.2, 3.3], "b": [4.4, 5.5, 6.6]}
